@@ -81,6 +81,23 @@ matching entry before spending time on a failure.
 
 ## Generated scenes around a real subject (first made 1 December 2026: his truck with the flag)
 
+- **His pictures are references, not pixels to paste.** I first laid his photo's pixels back over the generated truck
+  (the tools below). Chris rejected it the same day: the angle looked off, the suspension could not move, it was not
+  3D. What he wants is the truck generated as a solid vehicle from new camera positions and still recognizably his.
+  What worked: four tight reference crops (front left, left side, rear left, rear right; the 4K frames where the clip
+  exists) plus the flag design, GPT Image 2.6 at top quality, and a prompt that names every mark on the wrap. At full
+  size the front view carried all of them, down to the sled's "850" and the number plate. The paste-back tools stay
+  for a still where exact lettering matters and nothing moves.
+- **A hitch-mounted pole took four tries from behind.** The model put the pole on the sled deck, or ended it at the
+  bumper beside an empty socket. Say where the pole's foot is ("its lower end is clearly seen inside the socket, below
+  bumper height"), say what is not there ("no second pole, no empty socket"), and check the foot in a close-up.
+- **Three angles need one light.** All stills share one scene description (late afternoon, overcast, snowfall) so the
+  shots cut together.
+- **Measure "the suspension works".** Follow a body patch and the wheels through the draft: on the side view the body
+  moved 3.8 px against the wheels at 480p, about 6 to 7 cm on the truck, with a slight pitch.
+- **The song's tempo.** Two public 30 s previews (Apple, Deezer) of "România mea" gave 93.9 and 139.9 BPM: the same
+  pulse counted in threes and in twos. An autocorrelation of the onsets settled it at 0.43 s a beat, 140 BPM.
+
 - **An image or video model redraws the subject.** Told to keep the truck exactly, the best model still changed it by
   17 to 21 levels on average and redrew small lettering (a sled's "850" became something else). What worked: put the
   cut-out subject on a plain gray 9:16 canvas, let the model paint the scene around it, then lay the photo's own pixels

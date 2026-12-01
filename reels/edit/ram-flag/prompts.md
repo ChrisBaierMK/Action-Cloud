@@ -78,3 +78,130 @@ Draft (`draft: true`, 480p): 24 credits, job `e03ece34-7033-4130-8f85-56b9c39c1b
 
 Measured on the draft (193 frames, 24 fps): the truck's middle stays within 2.6% of the frame width and 1.2% of its
 height; its size changes between -2.5% and +5.1%; `lock.py` followed it on 193 of 193 frames (fit 0.92 to 0.96).
+
+# Second approach, same day: three angles, the truck generated in 3D
+
+Chris: "Make 3 different angles make the cars suspension work and make the car be real 3d, the angle of it is a bit
+off", then "I showed you the pictures of the truck that you can generate it properly, not that you take the exact
+angles. The truck had to be the real one." Nothing is pasted in this version.
+
+## Stills
+
+Model `gpt_image_2_6`, quality `max`, `2k`, `9:16`, 7 credits each. References, in this order: `work/refs/ref1_front_left.jpg`
+(his picture 1), `ref2_left_side.jpg` (his picture 3), `ref3_rear_left.jpg` and `ref4_rear_right.jpg` (the 4K frames
+behind his pictures 2 and 4, in his screenshots' colors), then `work/flag_ro.png`.
+
+Every prompt is: opening line, the truck block, one camera block, the scene block, the flag block, the realism block.
+
+> A real photograph: one frame from drone footage of a pickup truck driving on a snowy forest road with a giant flag.
+
+Truck block:
+
+> The subject is the real pickup truck in the first four reference images: photos of one and the same truck from its
+> front left, its left side, its rear left and its rear right. Reproduce this exact truck faithfully, as a solid
+> three-dimensional vehicle seen from the new camera position described below: a dark gray RAM 1500 crew cab on black
+> multi-spoke wheels with all-terrain tires, wearing its wrap exactly as in the photos - red, orange and yellow
+> slashes, large white 'moto24.ro' lettering along each side, the '24' shield with flames on each rear quarter, white
+> mountain outlines, the small logos 'Klim', 'FXR', '509' and 'POLARIS' along the sill, 'menzi muck' on the front
+> door, the Romanian number plates '<PLATE>' - and the flat sled deck over the bed carrying the same two snowmobiles
+> side by side. Same shape, proportions, colors, lettering and logo positions as in the photos. Do not invent
+> graphics, do not change, misspell or mirror any text. Take only the truck from the reference photos; ignore their
+> backgrounds.
+
+Camera blocks:
+
+> FRONT. Camera: a drone flying backwards, low, ahead of the truck on its left side, at headlight height, about eight
+> metres away, 35 mm lens. A front left three-quarter view: the grille with its RAM lettering, the lit headlights, the
+> front number plate and the whole left side with the 'moto24.ro' lettering are visible. The truck drives toward the
+> lower left, fills about 60% of the frame width and sits in the lower half of the frame; the pole rises behind the
+> snowmobiles and the flag streams back behind the truck toward the upper right. Trees stand on both sides of the road.
+>
+> SIDE. Camera: a drone flying parallel to the truck on its left side, at door-handle height, about fifteen metres
+> away, 50 mm lens, over a snowy verge beside the road, so nothing stands between camera and truck; the spruce forest
+> rises behind the truck. A true side view of the truck's left side: the truck faces the left edge of the frame and
+> drives from right to left, so all lettering reads the right way round. It fills about 45% of the frame width and
+> sits in the lower third, toward the left. The hitch mount and pole are at its rear, on the right, and the flag
+> streams back to the right, flat-on to the camera, toward the right edge of the frame.
+>
+> REAR. Camera: a chase drone flying low behind the truck on its left side, at tail-light height, about eight metres
+> away, 35 mm lens. A rear left three-quarter view: the tailgate with the ram's head, the rear number plate, the tow
+> hitch with the flagpole mount, the glowing tail lights and the left side with the 'moto24.ro' lettering are visible.
+> The truck drives away toward the upper left, fills about 60% of the frame width and sits in the lower half of the
+> frame; snow from the rear tires flies toward the camera; the flag streams back toward the camera across the upper
+> right of the frame. Trees stand on both sides of the road; the headlights light the road ahead.
+
+Scene block:
+
+> Location: a straight forest road covered in packed snow in the Carpathian mountains, tall spruce trees heavy with
+> snow, late afternoon under a low overcast sky, soft cool daylight, steady snowfall. Headlights and tail lights are
+> on. The truck is really driving at about 60 km/h. Its wheels spin with rotational motion blur and snow is packed in
+> the tire treads; the tires throw powder snow backwards, a low cloud of snow dust trails behind the truck, and fresh
+> tire tracks lie in the snow behind it. Its suspension is working over the uneven snow: the body is slightly pitched
+> and rolled and the wheels sit at slightly different heights in their arches. The tires press into the snow with
+> correct contact and shadow.
+
+Flag block, as used for front and side:
+
+> The flag: a heavy-duty steel flagpole mount is plugged into the truck's tow hitch receiver at the rear and secured
+> with a hitch pin. One single continuous black steel flagpole stands in its socket just behind the rear bumper and
+> rises straight up to about three times the height of the truck; two thin steel stays brace it to the rear corners
+> of the sled deck. From the pole flies one gigantic Romanian flag of heavy nylon, clipped to the pole along its blue
+> edge, about one and a half times as long as the truck, streaming straight back in the airflow with real cloth folds
+> and slight motion blur at its free end. The flag's design is the last reference image: exactly three equal vertical
+> bands - blue next to the pole, yellow in the middle, red at the free end - no emblem, no coat of arms, no text.
+
+Flag block for the rear view, after two results with the pole on the sled deck (the hitch must carry it):
+
+> The flag is carried by the tow hitch, not by the sled deck. A heavy-duty steel flagpole mount is plugged into the
+> truck's tow hitch receiver under the number plate and secured with a hitch pin: a short square steel bar pointing
+> straight back from the hitch, ending in an upright steel socket about forty centimetres behind the bumper. One
+> single continuous black steel flagpole stands in that socket - its lower end is clearly seen inside the socket,
+> below bumper height - and rises straight up behind the tailgate, in front of the tailgate from the camera's view,
+> between the ram's head and the right tail light, past the rear ends of the snowmobiles, to about three times the
+> height of the truck. Nothing is mounted on the sled deck except the two snowmobiles; there is no second pole and no
+> empty socket. (then the flag sentences as above, "streaming straight back toward the camera")
+
+Realism block:
+
+> It must look like an unedited frame of real camera footage: natural colors, realistic exposure, correct
+> perspective, motion blur on the trees and the road surface while the truck is sharp, fine sensor grain. No CGI
+> look, no illustration look, no glow. No people, no other vehicles, no added text, no watermark, no border.
+> Vertical 9:16.
+
+Kept: front `A2`, side `B1`, rear `C3` (of four rear tries: two had the pole on the deck, one ended it at the bumper
+beside an empty socket).
+
+## Video drafts
+
+`seedance_2_5`, `omni_reference`, start image = the still at 1080x1920, 5 s, `draft: true`, no audio, 15 credits each.
+Jobs: front `51087005-fc6e-4a48-89ab-c2c67eb91cc9` (with three of the truck photos as extra references), side
+`705e2fd8-2ac3-4d01-bdca-d0cc8f3aa33a`, rear `400ac583-ffa4-405e-934c-f1131c7f67ea`. Finalizing at 1080p: 80 credits
+each, not run (needs his yes).
+
+Each prompt: one camera sentence, then
+
+> The drone matches the truck's speed, so the truck stays in the same place and at the same size in the frame for the
+> whole shot, while the drone drifts very slightly sideways around it, so the truck's perspective changes a little and
+> it reads as a solid three-dimensional vehicle.
+>
+> The truck drives at a steady 60 km/h along an uneven, snow-packed forest road. Its suspension is clearly working:
+> the wheels travel up and down in their arches over bumps and ruts, the body pitches and rolls a little and settles
+> again, the snowmobiles on the deck move with the body, and the flagpole sways slightly. The wheels rotate fast in
+> the correct direction, snow is packed in the treads, each tire throws powder snow backwards and a low snow cloud
+> trails behind the truck. (trees, snow surface, snowflakes, lights)
+>
+> The giant Romanian flag is heavy nylon in a 60 km/h airflow: it streams straight back and snaps and ripples hard,
+> with waves travelling from the pole to the free end, never hanging limp, always three vertical bands: blue at the
+> pole, yellow in the middle, red at the free end.
+>
+> The truck stays exactly the truck of the first frame: (its marks), all sharp and stable, no morphing, no flicker,
+> no changing text. Photorealistic, natural colors, real-time speed, no slow motion, no added text, no people.
+
+## Cut
+
+Song: "România mea" (Costi, Cream & Minodora feat. Diana Bucsa), 210.9 s. Tempo from two public previews: 0.43 s a
+beat, 140 BPM. Each angle is two bars (3.43 s): front, side, rear = 10.29 s at 24 fps, cuts at 3.417 s and 6.875 s
+(the grid says 3.429 and 6.857). Windows used from the 5 s drafts: frames 34-116, 34-117, 38-120. The song goes on in
+the app from 0:40.
+
+Measured on the side draft: body against wheels 3.8 px at 480p (about 6 to 7 cm on the truck), nose against tail 3 px.

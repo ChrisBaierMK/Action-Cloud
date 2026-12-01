@@ -73,7 +73,15 @@ upload. `master_audio.py --music <track> --duck A-B` mixes and ducks it.
 
 ## A generated scene around his real truck (or any real subject)
 
-First made 1 December 2026 in `edit/ram-flag/`. His rule: the subject is never redrawn. Steps, all run from this folder:
+First made 1 December 2026 in `edit/ram-flag/`. His rule, corrected by him the same day: his pictures are references
+for generating the truck as a real 3D vehicle from new angles, and it must stay recognizably his. So the way to work is:
+tight reference crops of the truck (`work/refs/`, built from his pictures and the 4K frames), one scene description for
+all angles, GPT Image 2.6 at top quality for a still per angle, each checked in a close-up against his pictures, then
+Seedance 2.5 with the still as start image, `draft: true` first. `prompts.md` has the wording. Cut the angles on the
+song's bar grid.
+
+The steps below are the first approach (his photo's pixels laid back over the generated truck). He rejected it for
+moving shots: the angle looked off and the suspension could not move. Keep it for a still where exact lettering matters.
 
 1. `python3 edit/ram-flag/match.py <his pictures>`: which clip and frame each screenshot comes from.
 2. `python3 edit/ram-flag/prep.py <his pictures>`: base pictures (the 4K frame in his screenshot's colors) and cut-out

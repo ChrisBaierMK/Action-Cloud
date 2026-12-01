@@ -4,7 +4,8 @@
     python3 edit/ram-flag/qa60.py <cut.mp4> <share.mp4>          (run from reels/)
 
 Reads <cut>.cut.json (written by cut60.py). Checks: picture size, frame count against the plan, that the detected
-cuts sit on the planned bar grid, and writes a contact sheet with the middle frame of every shot (<cut>.sheet.jpg).
+cuts sit on the planned bar grid, and writes two contact sheets: the middle frame of every shot (<cut>.sheet.jpg)
+and the first and last frame of every shot (<cut>.firstlast.jpg). Read both before sending.
 Then writes the share copy: H.264 CRF 23, AAC, fast start (CRF 19 came to 113 MB for 62 s: too heavy to send).
 """
 import json, subprocess, sys
@@ -32,6 +33,12 @@ def main():
     cap = cv2.VideoCapture(str(src))
     prev, diffs, mids = None, [], {}
     want = {round(s["out_start_s"] * plan["fps"]) + s["frames"] // 2: s for s in plan["shots"]}
+    ends = {}
+    for s in plan["shots"]:
+        a = round(s["out_start_s"] * plan["fps"])
+        ends[a + 2] = (s, True)
+        ends[a + s["frames"] - 3] = (s, False)
+    fl = {}
     n = 0
     while True:
         okf, f = cap.read()
@@ -42,6 +49,8 @@ def main():
         prev = g
         if n in want:
             mids[n] = cv2.resize(f, (216, 384), interpolation=cv2.INTER_AREA)
+        if n in ends:
+            fl[n] = cv2.resize(f, (126, 224), interpolation=cv2.INTER_AREA)
         n += 1
     d = np.array(diffs)
     planned = [round(c * plan["fps"]) for c in plan["cuts_s"]]
@@ -64,6 +73,21 @@ def main():
         tiles.append(np.zeros_like(tiles[0]))
     sheet = np.vstack([np.hstack(tiles[i:i + cols]) for i in range(0, len(tiles), cols)])
     cv2.imwrite(str(src.with_suffix(".sheet.jpg")), sheet, [cv2.IMWRITE_JPEG_QUALITY, 88])
+
+    # first and last frame of every shot: this sheet caught faults the middle frames did not show
+    tiles = []
+    for k in sorted(fl):
+        s, first = ends[k]
+        t = fl[k].copy()
+        if first:
+            cv2.rectangle(t, (0, 0), (126, 15), (0, 0, 0), -1)
+            cv2.putText(t, f"{s['shot']} {s['clip']}", (3, 11), cv2.FONT_HERSHEY_SIMPLEX, 0.4, (0, 255, 255), 1)
+        tiles.append(t)
+    cols = 14
+    while len(tiles) % cols:
+        tiles.append(np.zeros_like(tiles[0]))
+    cv2.imwrite(str(src.with_suffix(".firstlast.jpg")), np.vstack([np.hstack(tiles[i:i + cols]) for i in range(0, len(tiles), cols)]),
+                [cv2.IMWRITE_JPEG_QUALITY, 85])
 
     subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(src), "-c:v", "libx264", "-crf", "23", "-preset", "medium",
                     "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", str(dst)], check=True)

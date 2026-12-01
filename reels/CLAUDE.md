@@ -74,11 +74,20 @@ upload. `master_audio.py --music <track> --duck A-B` mixes and ducks it.
 ## A generated scene around his real truck (or any real subject)
 
 First made 1 December 2026 in `edit/ram-flag/`. His rule, corrected by him the same day: his pictures are references
-for generating the truck as a real 3D vehicle from new angles, and it must stay recognizably his. So the way to work is:
-tight reference crops of the truck (`work/refs/`, built from his pictures and the 4K frames), one scene description for
-all angles, GPT Image 2.6 at top quality for a still per angle, each checked in a close-up against his pictures, then
-Seedance 2.5 with the still as start image, `draft: true` first. `prompts.md` has the wording. Cut the angles on the
-song's bar grid.
+for generating the truck as a real 3D vehicle from new angles, and it must stay recognizably his. The way that worked
+(third approach in `edit/ram-flag/prompts.md`, which has all the wording):
+
+1. Tight reference crops of the truck (`work/refs/`, from his pictures and the 4K frames) plus the flag's design.
+2. One still per camera setup with GPT Image 2.6 at top quality: sharp everywhere (fast shutter), one light for all
+   setups, true proportions written into the prompt. Read every still in a close-up against his pictures: lettering,
+   plate, proportions, where the pole stands.
+3. Kling 4.0 `image-to-video`, 5 s at 1080p, the still as start image, and the same directions block in every shot
+   (speed, road and suspension, direction, camera, flag, look). Seedance does not start on the still.
+4. `python3 edit/ram-flag/cut3.py check <clip> <truck box>`: how far the truck wanders and shrinks in each clip.
+5. A shot list on the song's bars (`plan60.json`), `python3 edit/ram-flag/cut60.py <plan> <out>`, then
+   `python3 edit/ram-flag/qa60.py <out> <share copy>`. Read both contact sheets before sending.
+
+He watches the Higgsfield feed while it renders and comments on pictures that have not been checked yet.
 
 The steps below are the first approach (his photo's pixels laid back over the generated truck). He rejected it for
 moving shots: the angle looked off and the suspension could not move. Keep it for a still where exact lettering matters.

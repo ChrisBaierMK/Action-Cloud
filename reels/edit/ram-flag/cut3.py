@@ -6,8 +6,9 @@
 
 Chris's rule: the truck holds its place in the frame and rolls straight; it never slides toward a side. A generated
 shot can still let the truck wander slowly. This follows the truck through each shot, reports how far it wandered, and
-removes only the slow part of that wander (the quick up-and-down of the suspension stays, or the truck would look
-bolted to the frame). The frame is enlarged just enough to hide the edges that the correction uncovers.
+removes only the straight-line trend of that wander over a piece: a steady slide, a truck that steadily drives off.
+The float of the drone and the bounce of the suspension stay (he asked for both). The frame is enlarged just enough
+to hide the edges that the correction uncovers.
 
 Each shot is two bars of the song: 140 BPM, 4 beats to the bar, 3.43 s. The song is added in the app from 0:40.
 """
@@ -18,7 +19,8 @@ import cv2
 import numpy as np
 
 BPM, BARS = 140.0, 2
-MAX_ZOOM = 1.15   # the most the picture is enlarged to hold the truck; beyond it only part of the wander is removed
+MAX_ZOOM = 1.12   # the most the picture is enlarged at a piece's first frame
+MAX_TOTAL = 1.30  # the most any frame is enlarged (a truck that shrinks is enlarged more as the piece goes on)
 
 
 def probe(path):
@@ -81,25 +83,60 @@ def report(t, w, h, box):
             "fit_min": round(float(t[:, 4].min()), 2)}
 
 
+def _plan(sx, sy, ss, centre, w, h):
+    """Smallest base enlargement that hides every edge, and the largest enlargement any frame then gets."""
+    cx, cy = centre
+    req = np.ones(len(sx))
+    for d, c, full in ((sx, cx, w), (sy, cy, h)):
+        with np.errstate(divide="ignore", invalid="ignore"):
+            neg = np.where(d < 0, c / np.maximum(c + d, 1e-6), 1.0)                 # truck moved back from the low edge
+            pos = np.where(d > 0, (full - c) / np.maximum(full - c - d, 1e-6), 1.0)  # ... from the high edge
+        req = np.maximum(req, np.maximum(neg, pos))
+    base = float(max(1.0, (req * np.exp(ss)).max()))   # frame i is enlarged by base / exp(ss[i]) and must reach req[i]
+    return base, float((base / np.exp(ss)).max())
+
+
 def steady(frames, t, centre, fps):
-    """Take out the slow wander of the truck; keep the quick bounce."""
+    """Take the steady slide and the steady size change of the truck out of a piece. Float and bounce stay.
+
+    Chris wants both: a truck that holds its place and does not drive off, and a camera that moves a little like a
+    real drone. So only the straight-line trend over the piece is removed (position and size), not everything slow:
+    an earlier version smoothed over half a second and locked the truck like a tripod shot. The picture is enlarged
+    about the truck's centre: by MAX_ZOOM at most at the start, by MAX_TOTAL at most on any frame; beyond that only
+    the share of the trend that fits is removed. No frame shows an edge.
+    """
     h, w = frames[0].shape[:2]
-    sig = fps * 0.5
-    sx, sy, ss = smooth(t[:, 0], sig), smooth(t[:, 1], sig), smooth(np.log(t[:, 2]), sig)
-    sx, sy, ss = sx - sx[0], sy - sy[0], ss - ss[0]
-    need = 1 + 2 * max(np.abs(sx).max() / w, np.abs(sy).max() / h) + (np.exp(np.abs(ss).max()) - 1)
-    if need > MAX_ZOOM:   # too far to take out completely: take out the share that fits, never show an edge
-        a = (MAX_ZOOM - 1) / (need - 1)
-        sx, sy, ss = sx * a, sy * a, ss * a
-    zoom = min(max(need, 1.0), MAX_ZOOM)
+    j = np.arange(len(t), dtype=np.float64)
+
+    def trend(v):
+        return np.polyfit(j, v, 1)[0] * j if len(v) >= 3 else np.zeros(len(v))
+
+    sx, sy, ss = trend(t[:, 0]), trend(t[:, 1]), trend(np.log(t[:, 2]))
+    need, need_total = _plan(sx, sy, ss, centre, w, h)
+    lo, hi = 0.0, 1.0
+    if need > MAX_ZOOM or need_total > MAX_TOTAL:      # find the largest share of the trend that fits
+        for _ in range(30):
+            a = (lo + hi) / 2
+            b, tot = _plan(sx * a, sy * a, ss * a, centre, w, h)
+            lo, hi = (a, hi) if (b <= MAX_ZOOM and tot <= MAX_TOTAL) else (lo, a)
+        sx, sy, ss = sx * lo, sy * lo, ss * lo
+    else:
+        lo = 1.0
+    zoom, total = _plan(sx, sy, ss, centre, w, h)
+    out = [cv2.warpAffine(f, M, (w, h), flags=cv2.INTER_LANCZOS4, borderMode=cv2.BORDER_REPLICATE)
+           for f, M in zip(frames, _matrices(sx, sy, ss, zoom, centre))]
+    return out, {"zoom": round(zoom, 3), "zoom_needed": round(need, 3), "largest_enlargement": round(total, 3),
+                 "share_of_trend_removed": round(lo, 2)}
+
+
+def _matrices(sx, sy, ss, zoom, centre):
+    """Per frame: scale about the truck's centre, then shift the truck back onto its trend-free place."""
     cx, cy = centre
     out = []
-    for i, f in enumerate(frames):
+    for i in range(len(sx)):
         s = zoom / float(np.exp(ss[i]))
-        # scale about the truck's centre, then shift the truck back to where it started
-        M = np.float32([[s, 0, cx - s * (cx + sx[i])], [0, s, cy - s * (cy + sy[i])]])
-        out.append(cv2.warpAffine(f, M, (w, h), flags=cv2.INTER_LANCZOS4, borderMode=cv2.BORDER_REPLICATE))
-    return out, {"zoom": round(float(zoom), 3), "zoom_needed": round(float(need), 3)}
+        out.append(np.float32([[s, 0, cx - s * (cx + sx[i])], [0, s, cy - s * (cy + sy[i])]]))
+    return out
 
 
 def parse(spec):
@@ -142,7 +179,7 @@ def main():
         for f in part:
             enc.stdin.write(f.tobytes())
         log.append({"clip": Path(path).name, "from_frame": first, "frames": need, "out_start_s": round(edges[i] / fps, 3),
-                    "before": before, "after": after, **z, "usable": z["zoom_needed"] <= MAX_ZOOM})
+                    "before": before, "after": after, **z, "usable": z["share_of_trend_removed"] >= 0.99})
     enc.stdin.close()
     enc.wait()
     Path(dst).with_suffix(".cut.json").write_text(json.dumps({"fps": fps, "bpm": BPM, "bars_per_shot": BARS, "shots": log}, indent=1))

@@ -276,7 +276,8 @@ front low -22%, rear low -49%. Rear with first and last frame pinned to the same
 ## Cut
 
 `plan60.json` and `cut60.py`: 35 shots over 36 bars at 140 BPM = 61.7 s, 24 fps, every piece of footage used once.
-The slow wander of the truck is taken out of each piece (at most 15% enlargement); quick bounce stays.
+The straight-line trend of the truck's position and size is taken out of each piece (`cut3.steady`: at most 1.12x
+enlargement at a piece's start, 1.30x on any frame); the drone's float and the suspension's bounce stay.
 
 ## Second cut (the one delivered)
 

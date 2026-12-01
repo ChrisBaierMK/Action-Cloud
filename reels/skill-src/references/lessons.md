@@ -113,9 +113,14 @@ matching entry before spending time on a failure.
   fast, two of its own lengths every second, each tree crosses the frame in one and a half seconds" gave about 40 to 45.
 - **Shots along the road let the truck drive off.** From the front, the rear or high behind, the truck ended 10 to 50%
   smaller after 5 s; telling the model to hold its distance made it worse. Side-on shots hold (size within 2 to 4%).
-  What works: use the stretch of the clip where the size holds (`cut3.py` prints it), and take the slow trend out in
-  the cut (at most 15% enlargement). Pinning the first and last frame to the same picture holds the truck within 0.3%
-  and gives a clip that loops, but it also freezes the bounce and the camera float he asked for.
+  What works: take the straight-line trend of position and size out of each piece in the cut (`cut3.steady`). A
+  rear-low piece that shrank by 22% then holds within 1%, with the picture enlarged up to 1.28x by the piece's end.
+  Pinning the first and last frame to the same picture holds the truck within 0.3% and gives a clip that loops, but
+  it also freezes the bounce and the camera float he asked for.
+- **Do not stabilise away what he asked for.** The first version of that step smoothed the truck's position over
+  half a second. That removed the drone float the model had just been asked to add, on exactly the hero shots, and
+  would have brought back "the camera movements are too steady". Remove a trend, never everything slow. Before
+  correcting a shot, check the correction against every instruction on that shot, not only the one it serves.
 - **A front shot re-centres itself.** The model slides an off-centre truck to the middle within the first second and
   a half; use the clip from there on.
 - **The flag from behind.** A flag streaming straight back is seen edge-on from exactly behind or ahead. Keep every

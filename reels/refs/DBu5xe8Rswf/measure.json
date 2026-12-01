@@ -1,0 +1,84 @@
+{
+ "id": "DBu5xe8Rswf",
+ "file": "DBu5xe8Rswf.mp4",
+ "video": {
+  "width": 720,
+  "height": 1280,
+  "fps": 30.0,
+  "duration": 8.033,
+  "audio": true,
+  "codec": "h264"
+ },
+ "cut_method": "hyperframes measure cuts",
+ "cut_times": [],
+ "not_cuts": [],
+ "shots": {
+  "cuts": 0,
+  "cuts_per_10s": 0.0,
+  "shot_min": 8.033,
+  "shot_median": 8.033,
+  "shot_max": 8.033,
+  "shot_mean": 8.033,
+  "shots": [
+   8.033
+  ]
+ },
+ "faces": {
+  "sample_step_s": 0.5,
+  "face_present_share": 0.0,
+  "layout_share": {
+   "no-face": 1.0
+  },
+  "longest_stretch_without_face_s": 8.0,
+  "layout_changes": 0,
+  "layout_change_times": [],
+  "face_height_per_shot": [
+   null
+  ],
+  "punch_ratio_between_shots": [],
+  "punch_ratio_median": null,
+  "note": "layout labels are a heuristic from face size and position; confirm on the sheets"
+ },
+ "sheets": [
+  "refs/DBu5xe8Rswf/sheets/sheet-01.jpg"
+ ],
+ "loudness": {
+  "integrated_lufs": -14.1,
+  "loudness_range_lu": 5.5,
+  "true_peak_dbfs": -4.2
+ },
+ "language": "en",
+ "speech": {
+  "words": 15,
+  "first_word_at_s": 0.0,
+  "last_word_ends_s": 7.92,
+  "silence_after_last_word_s": 0.11,
+  "words_per_second_overall": 1.89,
+  "words_per_second_speaking": 2.95,
+  "pauses_over_250ms": 3,
+  "longest_pause_s": 1.32,
+  "total_pause_s": 2.84,
+  "hook_first_sentence": {
+   "text": "I'm the last of my kind Yeah, yeah, yeah I'm the last of my kind",
+   "start": 0.0,
+   "end": 7.92,
+   "words": 15
+  },
+  "last_sentence": {
+   "text": "I'm the last of my kind Yeah, yeah, yeah I'm the last of my kind",
+   "start": 0.0,
+   "end": 7.92,
+   "words": 15
+  },
+  "sentences": 1,
+  "note": "word edges from Whisper drift by 0.1-0.8 s; pauses under ~0.3 s are not reliable"
+ },
+ "bed": {
+  "voice_rms_dbfs": -18.5,
+  "gap_rms_dbfs": -17.8,
+  "gaps_measured": 3,
+  "gap_seconds": 2.36,
+  "bed_below_voice_db": -0.7,
+  "reading": "a clear bed under the voice (music or loud ambience)"
+ }
+}

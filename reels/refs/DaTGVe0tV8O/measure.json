@@ -1,0 +1,85 @@
+{
+ "id": "DaTGVe0tV8O",
+ "file": "DaTGVe0tV8O.mp4",
+ "video": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 59.94,
+  "duration": 20.412,
+  "audio": true,
+  "codec": "vp9"
+ },
+ "cut_method": "hyperframes measure cuts",
+ "cut_times": [],
+ "not_cuts": [],
+ "shots": {
+  "cuts": 0,
+  "cuts_per_10s": 0.0,
+  "shot_min": 20.412,
+  "shot_median": 20.412,
+  "shot_max": 20.412,
+  "shot_mean": 20.412,
+  "shots": [
+   20.412
+  ]
+ },
+ "faces": {
+  "sample_step_s": 0.5,
+  "face_present_share": 0.0,
+  "layout_share": {
+   "no-face": 1.0
+  },
+  "longest_stretch_without_face_s": 20.5,
+  "layout_changes": 0,
+  "layout_change_times": [],
+  "face_height_per_shot": [
+   null
+  ],
+  "punch_ratio_between_shots": [],
+  "punch_ratio_median": null,
+  "note": "layout labels are a heuristic from face size and position; confirm on the sheets"
+ },
+ "sheets": [
+  "refs/DaTGVe0tV8O/sheets/sheet-01.jpg",
+  "refs/DaTGVe0tV8O/sheets/sheet-02.jpg"
+ ],
+ "loudness": {
+  "integrated_lufs": -14.1,
+  "loudness_range_lu": 2.8,
+  "true_peak_dbfs": -3.7
+ },
+ "language": "en",
+ "speech": {
+  "words": 19,
+  "first_word_at_s": 0.0,
+  "last_word_ends_s": 13.62,
+  "silence_after_last_word_s": 6.79,
+  "words_per_second_overall": 1.4,
+  "words_per_second_speaking": 1.93,
+  "pauses_over_250ms": 4,
+  "longest_pause_s": 1.42,
+  "total_pause_s": 3.8,
+  "hook_first_sentence": {
+   "text": "I just got three things to say.",
+   "start": 0.0,
+   "end": 3.04,
+   "words": 7
+  },
+  "last_sentence": {
+   "text": "And gentlemen, start your engines!",
+   "start": 7.9,
+   "end": 13.62,
+   "words": 5
+  },
+  "sentences": 4,
+  "note": "word edges from Whisper drift by 0.1-0.8 s; pauses under ~0.3 s are not reliable"
+ },
+ "bed": {
+  "voice_rms_dbfs": -18.6,
+  "gap_rms_dbfs": -17.6,
+  "gaps_measured": 5,
+  "gap_seconds": 9.79,
+  "bed_below_voice_db": -1.0,
+  "reading": "a clear bed under the voice (music or loud ambience)"
+ }
+}

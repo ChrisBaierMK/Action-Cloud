@@ -71,6 +71,21 @@ Follow the `it-reelsmaker` skill's pipeline with these choices already made:
 Music: only a track Chris has a license for, or leave the bed out and let him add one from the app's library at
 upload. `master_audio.py --music <track> --duck A-B` mixes and ducks it.
 
+## A generated scene around his real truck (or any real subject)
+
+First made 1 December 2026 in `edit/ram-flag/`. His rule: the subject is never redrawn. Steps, all run from this folder:
+
+1. `python3 edit/ram-flag/match.py <his pictures>`: which clip and frame each screenshot comes from.
+2. `python3 edit/ram-flag/prep.py <his pictures>`: base pictures (the 4K frame in his screenshot's colors) and cut-out
+   masks. Look at `work/check_*.jpg`: the cut-out tool can drop parts.
+3. `python3 edit/ram-flag/compose.py canvas`: the truck on a gray 9:16 canvas. Upload it to Higgsfield with the flag
+   design, generate the scene (GPT Image 2.6 keeps the truck in place best).
+4. `python3 edit/ram-flag/compose.py finish R <result.png> [keep.json]`: the photo's pixels back over the model's truck.
+5. Video: Seedance 2.5 with the finished still as start image, `draft: true` first. Then
+   `python3 edit/ram-flag/lock.py <video> work/lock_R_<result>.npz <out.mp4>` puts the photo's pixels on every frame.
+
+Ask before the full-quality render: the permission system refuses a large credit spend without his yes.
+
 ## Things learned the hard way here
 
 - The kit loads fonts from Google's servers by default. Brands must use local font files (`brand.py new --scan

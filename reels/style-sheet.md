@@ -109,6 +109,12 @@ no text over a face (render audit); a contact sheet at 2 frames per second read 
 
 | 27 November 2026 | "You made it look like shit. Make the colors more natural." (about the pink-sky "vice" look) | Natural color is the default from now on: the `natural` look in `edit/gta6/look.py` (no tint, no vignette, no haze; contrast 1.06, saturation 1.10, a small correction of the phone's cool cast measured on the asphalt). A stylized look is never applied on my own reading of a request: show two or three test frames first and let him pick. The darkening behind a caption stays at 0.2 or less, so it does not change the sky. |
 
+| 1 December 2026 | "with the exact RAM ... generate after the exact pictures that we have of the RAM. Okay, so no invented shit." and "Do not distort, modify, or do anything with the colors, logos, size, scale, or anything." | In a generated scene the truck's body, wrap, number plate and load are the pixels of his own pictures, laid back over the generator's version, never the generator's redraw. Camera angles are limited to the angles his pictures show (no view from above). Wheels, snow and anything in front of the truck may be generated. |
+
+| 1 December 2026 | "the flag is not connected to the hook, you need to make it look more realistic, everything in the picture should look 100% realistic" and "the motion the movement, the tires on the snow, the flag" | The pole stands in a mount on the tow hitch, one continuous pole from the hitch to the flag, in a view where the hitch can be seen (from behind). Wheels spin and carry snow, spray and tracks come from the tires, the flag is cloth in an airflow. Every still is checked at full size before he sees it. |
+
+| 1 December 2026 | "use this song from 0:40 sec" (a YouTube link: "România Mea") | As on 27 November: the song is a commercial recording and goes on in the app at posting, from 0:40. YouTube cannot be downloaded from a cloud server. |
+
 ## 8. Trend montage without speech (first made 27 November 2026, "This or GTA 6?")
 
 | Rule | Value | Source |

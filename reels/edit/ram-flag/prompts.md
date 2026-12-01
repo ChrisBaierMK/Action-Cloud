@@ -293,3 +293,20 @@ showed on a first-and-last-frame sheet of every shot:
 
 Speed, measured on the two side takes: about 40 to 45 km/h and about 50 to 60 km/h. Not measured on the shots along
 the road.
+
+## Third cut: same shot list, stabilised by trend only
+
+The second cut was stopped before it finished. `cut3.steady` smoothed the truck's position over half a second and so
+removed the drone float Chris had asked for on every hero shot (side hero in the first cut: 0.9% sideways and 1.0%
+up-and-down over 2.6 s, a locked shot). It now removes only the straight-line trend over each piece. Tested on five
+pieces: a rear-low piece that shrank 21.6% holds within 1%, the side hero keeps 1.7% of float, no edge shows.
+
+The clips' own sound (engine and wind rumble by measurement, no speech) is not in the file.
+
+## Fourth cut (the one delivered, `out/romania-mea-60s.mp4`)
+
+The third cut still had the first wheel take's lifted wheel (frames 55 to 78: the wheel hangs over bare brown ground)
+at 0:36 and at the start of the later wheel shot. Shot 19 is now a half bar of the spare front take (from frame 98)
+and shot 30 uses the wheel take from frame 80. 36 shots, 36 bars, 1,481 frames at 24 fps, 61.71 s, 71.8 MB at CRF 23;
+all 35 cuts detected on the planned grid. Sixteen pieces were stabilised, each with its whole trend removed; the
+largest enlargement on any frame is 1.29x (a rear-low piece).

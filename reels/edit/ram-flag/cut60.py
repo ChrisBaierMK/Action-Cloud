@@ -14,7 +14,7 @@ plan.json:
 
 Cuts fall on the bar grid: bar = 4 beats = 240 / bpm seconds. The song ("România mea", from 0:40) is added in the app.
 """
-import json, subprocess, sys
+import hashlib, json, subprocess, sys
 from pathlib import Path
 
 import cv2
@@ -25,6 +25,26 @@ import cut3
 
 SKIP = 6          # shots settle in their first frames
 HERE = Path(__file__).resolve().parent
+
+
+def probe_fast(path):
+    j = json.loads(subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height,r_frame_rate",
+                                   "-of", "json", str(path)], capture_output=True, text=True, check=True).stdout)["streams"][0]
+    n, d = j["r_frame_rate"].split("/")
+    return int(j["width"]), int(j["height"]), float(n) / float(d)
+
+
+def track(c):
+    """Where the truck is in every frame of a clip. Following it takes about 20 s a clip, so the result is kept."""
+    key = hashlib.sha1(f"{c['path']}|{c['box']}|{c['path'].stat().st_size}".encode()).hexdigest()[:12]
+    f = HERE / "work" / "tracks" / f"{key}.npz"
+    if f.exists():
+        d = np.load(f)
+        return d["t"], (float(d["centre"][0]), float(d["centre"][1]))
+    t, centre = cut3.follow(c["frames"], c["box"])
+    f.parent.mkdir(exist_ok=True)
+    np.savez(f, t=t, centre=np.array(centre))
+    return t, centre
 
 
 def drone_float(frames, fps, seed, t0):
@@ -52,8 +72,8 @@ def main():
     clips = {}
     for k, c in plan["clips"].items():
         p = HERE / c["file"]
-        w, h, fps, n = cut3.probe(p)
-        clips[k] = {"path": p, "frames": None, "n": n, "next": c.get("from", SKIP), "box": c.get("box"), "size": (w, h), "fps": fps,
+        w, h, fps = probe_fast(p)
+        clips[k] = {"path": p, "frames": None, "next": c.get("from", SKIP), "box": c.get("box"), "size": (w, h), "fps": fps,
                     "loop": c.get("loop", False), "float": c.get("float", False), "seed": sum(map(ord, k)),
                     "zoom": c.get("zoom")}
     w, h = next(iter(clips.values()))["size"]
@@ -73,7 +93,7 @@ def main():
         c = clips[key]
         if c["frames"] is None:
             c["frames"] = cut3.read(c["path"])
-            c["track"] = cut3.follow(c["frames"], c["box"]) if c["box"] else None
+            c["track"] = track(c) if c["box"] else None
         first = s[2] if len(s) > 2 else c["next"]
         n_all = len(c["frames"])
         if c["loop"]:   # first and last frame of this clip are the same picture: it runs on from its end to its start

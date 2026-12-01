@@ -132,8 +132,17 @@ matching entry before spending time on a failure.
   side close-ups, where the model added a flag corner at the top of the pole in red although the flag is blue at the
   pole. Close-ups drift furthest from the still: use their first one to two seconds, and crop what the model adds at
   the frame edge (`"zoom"` in the shot list) or leave the piece out.
-- **Kling's clips carry generated sound** (about -20 dB mean). It was left out of the cut (a silent track): unheard
-  sound does not go into a file he posts.
+- **Asked for a working suspension, the model lifts a wheel off the ground.** Both wheel takes did it between
+  seconds 2 and 3.3: the wheel hangs in the air over bare brown ground. I passed the first take's version as "a wheel
+  dropping into a dip" on a small picture and only saw it for what it was at full size, one cut later. Judge motion
+  faults on five consecutive frames at full size, and apply a fault found in one take to every take of that setup.
+- **Re-cuts must be cheap, because there will be several.** The long cut was made four times (two faults in the
+  footage, one in my stabilising step). `cut60.py` keeps the truck tracks in `work/tracks/`, so a re-cut only
+  re-encodes.
+- **Kling's clips carry generated sound** (about -20 dB mean). Measured on eight clips: 40 to 80% of the energy below
+  200 Hz, almost nothing above 2 kHz, no speech found (one "Thanks for watching!" is the recogniser's usual invention
+  on noise). So: engine and wind rumble. It was left out of the cut (a silent track): unheard sound does not go into
+  a file he posts without his say.
 - **Proportions to measure on a still:** wheelbase a little over four tire diameters (4.1 to 4.3 measured), the rear
   face about as wide as the roof is high, the tail lamp about three plate heights (2.95 on the real truck).
 - **An image or video model redraws the subject.** Told to keep the truck exactly, the best model still changed it by

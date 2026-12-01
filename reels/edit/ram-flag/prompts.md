@@ -268,7 +268,8 @@ the road: "about two trees pass on each side every second"). Then the same block
 > lettering and number plate, the two snowmobiles straight on the deck. Nothing morphs, stretches or flickers; all
 > text stays stable. Photorealistic, natural colors, a clear sunny winter day.
 
-Measured (`cut3.py check`, 121 frames each): side hero: speed about 40 to 45 km/h (25 to 30 on the first render),
+Measured (`cut3.py check`, 121 frames each): side hero: speed about 40 to 45 km/h (25 to 30 on the first render;
+both figures are 40% too high, see "Speed, corrected" at the end),
 truck size within 2%. Rear hero: the truck ends 23% smaller (50% on the render that told the drone to hold its
 distance); stable from second 3 on. Front hero: slides to the middle in the first 1.5 s, then holds. High rear -12%,
 front low -22%, rear low -49%. Rear with first and last frame pinned to the same still: within 0.3%, loops, no bounce.
@@ -291,8 +292,8 @@ showed on a first-and-last-frame sheet of every shot:
 - side close-ups, both takes: a red flag corner next to the pole (the flag is blue there), reaching 119 px down from
   the top. Cropped out by enlarging 7.5% about the bottom left corner.
 
-Speed, measured on the two side takes: about 40 to 45 km/h and about 50 to 60 km/h. Not measured on the shots along
-the road.
+Speed, measured on the two side takes: about 40 to 45 km/h and about 50 to 60 km/h (40% too high, see "Speed,
+corrected" at the end). Not measured on the shots along the road.
 
 ## Third cut: same shot list, stabilised by trend only
 
@@ -326,9 +327,53 @@ in it, the song that they wanted", then "I just put it from Instagram Music."
 - Three more takes with the same directions plus one sentence ("The snowmobiles are strapped-down cargo: their
   tracks and skis do not turn or move", and "the wheels ... stay on the ground"): side hero take 3 (job `6f85cc05`),
   rear hero take 3 (`83258bbb`), valley take 2 (`d5d2e83b`, with "keeps running through the same dense spruce
-  forest for the whole shot"). 18.75 credits each. Side take 3 measures about 45 to 50 km/h; the rear take's tracks
+  forest for the whole shot"). 18.75 credits each. Side take 3 measures about 45 to 50 km/h (40% too high, see
+  "Speed, corrected"); the rear take's tracks
   stand still; lettering and plate read correctly on single frames.
 - `plan60.json` now: 36 shots, 36 bars, 61.7 s, with those three takes filling the 6.5 bars that were cut.
 
 `song.py` puts a song file under a cut on the beat (tested on the two store previews: 140.01 and 139.99 BPM, so the
 140 BPM grid fits; -13.9 LUFS). Not used: he added the song in Instagram.
+
+## No front shots (his second revision), 60.0 s
+
+Chris, about `out/romania-mea-60s-v2.mp4`: "Remove the shot from the front. I don't like it. Like everywhere it is,
+remove it." Two setups show the truck from the front: the low close one on the grille (`Fl`) and the wider one with
+the flag behind (`F`, `F2`). Both went: six pieces, 5 bars, 8.6 s.
+
+- `plan_nofront.json` (sent first, `out/romania-mea-53s-no-front.mp4`): 30 shots, 31 bars, 53.1 s.
+- Two more takes of setups he kept, same directions block, 18.75 credits each:
+  - side hero take 4 (`video10/S4.mp4`, job `b9c38698`). Frames 14 to 36: the truck jumps, all four wheels off the
+    ground, and lands nose down. Not used. Frames 47 to 120 are clean: 1.5 bars.
+  - side close-up take 3 (`video10/E3.mp4`, job `0fb11b40`), with one more sentence ("The flag is out of the
+    picture, above the frame: the pole leaves the frame at the top and nothing comes into the frame from above").
+    It did not help: a black and red cloth corner hangs in at the top right from frame 12 to 56, down to 104 px
+    (cropped with the same 7.5% enlargement as the other two takes; checked on every frame). The camera closes in by
+    18% over the take, and after about frame 85 the second snowmobile disappears behind the first. Aligned on the
+    lettering, the near snowmobile stays where it is on the deck. Frames 6 to 85 are clean: 1.5 bars.
+- `plan60.json` now (sent, `out/romania-mea-60s-v3.mp4`): 33 shots, 35 bars, 1,440 frames, 60.00 s, 65.5 MB at
+  CRF 23, all 32 cuts on the grid. 35 bars at 140 BPM is exactly 60 s; the clean frames of the two takes plus the
+  unused bar of valley take 2 fill exactly the four bars that were missing. The closing shot runs 2.5 bars instead
+  of 2, so the last cut falls on beat 3 of a bar.
+
+`take.py` does the look at a new take in one command: a sheet of eight frames, a heat map of what moves against the
+truck, crops at full size, and on a side shot the speed.
+
+## Speed, corrected
+
+The speeds above were worked out with the truck's length on screen set to 390 px ("about 36% of the width"), by eye.
+Measured on frame 0 of the side still with a ruler drawn over it, bumper to bumper without the pole, it is 545 px
+(50.5% of the width). Every speed noted before this section is therefore 40% too high.
+
+`take.py --side 0.505` on the four side takes, as two bounds (the trees behind the truck are further from the camera
+than the truck and give too little; the snow in front of it is nearer and gives too much):
+
+| take | trees behind | snow in front |
+|---|---|---|
+| `video6/S.mp4` (the opening shot, "That's really good") | 21 km/h | 38 km/h |
+| `video8/S2.mp4` | not readable | 64 km/h |
+| `video9/S3.mp4` | 21 km/h | 49 km/h |
+| `video10/S4.mp4` | 30 km/h | 61 km/h |
+
+So the side takes run somewhere around 30 to 45 km/h, not at the 50 he asked for, and the opening shot is the
+slowest of them. Where inside the bounds the truth lies is an estimate, not a measurement. He was told.

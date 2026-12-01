@@ -108,9 +108,13 @@ matching entry before spending time on a failure.
   on the still, and costs 18.75 credits for 5 s at 1080p against 80 for Seedance (prices of 1 December 2026).
 - **Give every shot the same directions block** (his request): speed, road and suspension, direction, camera, flag,
   look. Only the first paragraph (where the camera is, which way the scenery moves) differs per shot. `prompts.md`.
-- **Measure the speed.** On a side shot, phase-correlate a strip of background between frames and compare the pixels
-  per frame with the truck's length in pixels. Asked for 45 km/h, Kling rendered about 25 to 30. "50 km/h, clearly
-  fast, two of its own lengths every second, each tree crosses the frame in one and a half seconds" gave about 40 to 45.
+- **Measure the speed, and measure the ruler first.** On a side shot, phase-correlate a strip of background between
+  frames and compare the pixels per frame with the truck's length in pixels (`edit/ram-flag/take.py --side`). I set
+  that length by eye at 390 px; with a ruler drawn over the frame it was 545. Every speed I reported to Chris that day
+  was 40% too high ("about 40 to 45 km/h" for a shot that runs at 21 to 38). Two rules from it: a number that scales a
+  measurement is itself measured, on the picture, before the first result is reported; and a speed is given as two
+  bounds (trees behind the truck: too low; snow in front of it: too high), not as one figure. Asked for 50 km/h with
+  "clearly fast, two of its own lengths every second", Kling's side takes came out at roughly 30 to 45.
 - **Shots along the road let the truck drive off.** From the front, the rear or high behind, the truck ended 10 to 50%
   smaller after 5 s; telling the model to hold its distance made it worse. Side-on shots hold (size within 2 to 4%).
   What works: take the straight-line trend of position and size out of each piece in the cut (`cut3.steady`). A
@@ -140,6 +144,17 @@ matching entry before spending time on a failure.
   seconds 2 and 3.3: the wheel hangs in the air over bare brown ground. I passed the first take's version as "a wheel
   dropping into a dip" on a small picture and only saw it for what it was at full size, one cut later. Judge motion
   faults on five consecutive frames at full size, and apply a fault found in one take to every take of that setup.
+- **"Remove the shot from the front. Like everywhere it is, remove it."** A shot he rejects goes as a camera setup:
+  every take, every piece. Two setups showed the truck from the front; both went (six pieces) and he was told which
+  two, so he can ask for one back.
+- **Plan a refill from clean frames, not from clip lengths.** Each of the two takes rendered for the refill had a new
+  fault: the side take jumped with all four wheels off the ground (frames 14 to 36), the close-up lost its second
+  snowmobile after frame 85 and grew a black and red cloth corner at the top edge although the prompt said nothing
+  comes in from above. Of 10 s rendered, 5.2 s were usable. Run `take.py` on a take first, note its clean frame range,
+  then write the shot list. Here the clean frames filled exactly 35 bars, which at 140 BPM is 60.0 s.
+- **A part that seems to slide may be the camera.** The close-up's snowmobile looked half a metre further back at
+  the end. Tracked separately and compared with the lettering on the body, it had not moved; the camera had closed in
+  by 18%. Align the frames on the body before calling a movement.
 - **Re-cuts must be cheap, because there will be several.** The long cut was made four times (two faults in the
   footage, one in my stabilising step). `cut60.py` keeps the truck tracks in `work/tracks/`, so a re-cut only
   re-encodes.

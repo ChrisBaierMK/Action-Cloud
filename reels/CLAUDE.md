@@ -83,7 +83,11 @@ for generating the truck as a real 3D vehicle from new angles, and it must stay 
    plate, proportions, where the pole stands.
 3. Kling 4.0 `image-to-video`, 5 s at 1080p, the still as start image, and the same directions block in every shot
    (speed, road and suspension, direction, camera, flag, look). Seedance does not start on the still.
-4. `python3 edit/ram-flag/cut3.py check <clip> <truck box>`: how far the truck wanders and shrinks in each clip.
+4. `python3 edit/ram-flag/take.py <clip> [--box <truck box>] [--side <truck length as a share of the width>]
+   [--crop <region> ...]`: a sheet of eight frames, a heat map of what moves against the truck, crops at full size, how
+   far the truck wanders and shrinks, and on a side shot the speed as two bounds. Every take so far had a fault
+   somewhere (a lifted wheel, a jump, a vanishing snowmobile, a cloth corner at the frame edge): note each take's
+   clean frame range before writing the shot list.
 5. A shot list on the song's bars (`plan60.json`), `python3 edit/ram-flag/cut60.py <plan> <out>`, then
    `python3 edit/ram-flag/qa60.py <out> <share copy>`. Read both contact sheets before sending.
 

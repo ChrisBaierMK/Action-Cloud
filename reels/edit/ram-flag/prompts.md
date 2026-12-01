@@ -310,3 +310,25 @@ at 0:36 and at the start of the later wheel shot. Shot 19 is now a half bar of t
 and shot 30 uses the wheel take from frame 80. 36 shots, 36 bars, 1,481 frames at 24 fps, 61.71 s, 71.8 MB at CRF 23;
 all 35 cuts detected on the planned grid. Sixteen pieces were stabilised, each with its whole trend removed; the
 largest enlargement on any frame is 1.29x (a rear-low piece).
+
+## His revision of the delivered cut, and the cuts after it
+
+Chris: "Cut out the close-up on the wheels. I don't like them." "cut out the shot where the snowmobiles are moving,
+like the tracks of the snowmobiles are spinning." "The first shot should be the one from the side. That's really
+good. So the Romanian flag, the first Romanian flag, you cut out." And about the silent file: "why we don't have sound
+in it, the song that they wanted", then "I just put it from Instagram Music."
+
+- The spinning tracks were found by measuring: optical flow inside the sled area of seven candidate clips, minus the
+  area's own median. Only the rear shot rendered with pinned first and last frame (`video7/Rloop.mp4`) lit up at both
+  track ends; three neighbouring frames at full size confirmed the smear. It was in the cut twice.
+- `plan_trim.json` (sent as an interim, `out/romania-mea-50s-no-wheels.mp4`): no wheel close-ups, no pinned rear
+  shot, opening on the side hero for two bars. 30 shots, 29.5 bars, 50.6 s.
+- Three more takes with the same directions plus one sentence ("The snowmobiles are strapped-down cargo: their
+  tracks and skis do not turn or move", and "the wheels ... stay on the ground"): side hero take 3 (job `6f85cc05`),
+  rear hero take 3 (`83258bbb`), valley take 2 (`d5d2e83b`, with "keeps running through the same dense spruce
+  forest for the whole shot"). 18.75 credits each. Side take 3 measures about 45 to 50 km/h; the rear take's tracks
+  stand still; lettering and plate read correctly on single frames.
+- `plan60.json` now: 36 shots, 36 bars, 61.7 s, with those three takes filling the 6.5 bars that were cut.
+
+`song.py` puts a song file under a cut on the beat (tested on the two store previews: 140.01 and 139.99 BPM, so the
+140 BPM grid fits; -13.9 LUFS). Not used: he added the song in Instagram.

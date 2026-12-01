@@ -116,7 +116,11 @@ matching entry before spending time on a failure.
   What works: take the straight-line trend of position and size out of each piece in the cut (`cut3.steady`). A
   rear-low piece that shrank by 22% then holds within 1%, with the picture enlarged up to 1.28x by the piece's end.
   Pinning the first and last frame to the same picture holds the truck within 0.3% and gives a clip that loops, but
-  it also freezes the bounce and the camera float he asked for.
+  it also freezes the bounce and the camera float he asked for, and the model then moves something else: it set the
+  snowmobiles' tracks spinning on the deck. Chris spotted it at once and had the shot cut. Do not pin frames.
+- **Find "the shot where X moves" by measuring, not by guessing.** Optical flow inside a crop, minus the crop's own
+  median movement, shown as a heat map over the picture: the spinning tracks lit up in one rear shot of seven
+  candidates, and three neighbouring frames at full size confirmed it.
 - **Do not stabilise away what he asked for.** The first version of that step smoothed the truck's position over
   half a second. That removed the drone float the model had just been asked to add, on exactly the hero shots, and
   would have brought back "the camera movements are too steady". Remove a trend, never everything slow. Before

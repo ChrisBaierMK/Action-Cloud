@@ -109,7 +109,11 @@ def steady(frames, t, centre, fps):
     j = np.arange(len(t), dtype=np.float64)
 
     def trend(v):
-        return np.polyfit(j, v, 1)[0] * j if len(v) >= 3 else np.zeros(len(v))
+        if len(v) < 5:
+            return np.zeros(len(v))
+        # a median over five frames first: the follower sometimes jumps for a single frame
+        vm = np.median(np.lib.stride_tricks.sliding_window_view(np.pad(v, 2, mode="edge"), 5), axis=1)
+        return np.polyfit(j, vm, 1)[0] * j
 
     sx, sy, ss = trend(t[:, 0]), trend(t[:, 1]), trend(np.log(t[:, 2]))
     need, need_total = _plan(sx, sy, ss, centre, w, h)

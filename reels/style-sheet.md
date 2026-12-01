@@ -131,6 +131,14 @@ no text over a face (render audit); a contact sheet at 2 frames per second read 
 
 | 1 December 2026 | "we need to create a 60 second video" | A long piece is built from about ten camera setups (three hero angles, wide, high, wheel, flag, close views), 35 shots on the song's bar grid, no piece of footage shown twice except the flag at the open and the close. 36 bars at 140 BPM is 61.7 s. |
 
+| 1 December 2026 | About the first 60-second cut: "Cut out the close-up on the wheels. I don't like them." | No wheel close-ups in a vehicle piece. Close views are of the lettering, the load, the front and the rear, with the whole wheel inside a larger picture. |
+
+| 1 December 2026 | "cut out the shot where the snowmobiles are moving, like the tracks of the snowmobiles are spinning. Cut that out." | Cargo does not move. In every shot that shows the load, the sleds' tracks and skis are checked on neighbouring frames at full size before the shot goes into a cut, and the directions say that they do not turn. (The shot was the rear view rendered with its first and last frame pinned to the same picture: with the truck held still, the model moved the tracks instead.) |
+
+| 1 December 2026 | "The first shot should be the one from the side. That's really good. So the Romanian flag, the first Romanian flag, you cut out." | Open on the best wide shot of the whole subject, here the side view with the flag streaming behind the truck, for two bars. No detail shot before it. The side view is the shot he likes most in this piece. |
+
+| 1 December 2026 | "why we don't have sound in it, the song that they wanted." | A silent file surprised him, although the delivery said the song goes on in the app. Minutes later: "I just put it from Instagram Music." So the route stands: a commercial song goes on in the app (licensed there), not into the file. What changes is the delivery: say in the first line that the file is silent and that the song is added from Instagram Music, with the start time and the time of the first cut to line the beat up. If he sends the song as a file instead, `edit/ram-flag/song.py` puts it under the cut on the beat. |
+
 | 1 December 2026 | "use this song from 0:40 sec" (a YouTube link: "România Mea") | As on 27 November: the song is a commercial recording and goes on in the app at posting, from 0:40. YouTube cannot be downloaded from a cloud server. |
 
 ## 8. Trend montage without speech (first made 27 November 2026, "This or GTA 6?")

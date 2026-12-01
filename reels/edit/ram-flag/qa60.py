@@ -5,7 +5,7 @@
 
 Reads <cut>.cut.json (written by cut60.py). Checks: picture size, frame count against the plan, that the detected
 cuts sit on the planned bar grid, and writes a contact sheet with the middle frame of every shot (<cut>.sheet.jpg).
-Then writes the share copy: H.264 CRF 19, AAC, fast start.
+Then writes the share copy: H.264 CRF 23, AAC, fast start (CRF 19 came to 113 MB for 62 s: too heavy to send).
 """
 import json, subprocess, sys
 from pathlib import Path
@@ -65,7 +65,7 @@ def main():
     sheet = np.vstack([np.hstack(tiles[i:i + cols]) for i in range(0, len(tiles), cols)])
     cv2.imwrite(str(src.with_suffix(".sheet.jpg")), sheet, [cv2.IMWRITE_JPEG_QUALITY, 88])
 
-    subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(src), "-c:v", "libx264", "-crf", "19", "-preset", "slow",
+    subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(src), "-c:v", "libx264", "-crf", "23", "-preset", "medium",
                     "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", str(dst)], check=True)
     print(f"share copy: {dst} ({dst.stat().st_size / 1e6:.1f} MB); checks {'passed' if ok else 'FAILED'}")
 

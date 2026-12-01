@@ -9,6 +9,8 @@ plan.json:
     A shot may name its first frame: ["R", 2, 30]. Otherwise each clip is used from frame SKIP on, one piece after
     the other, so no frame is shown twice. "box" is the truck in frame 0 (shares of the frame); with it the slow
     wander of the truck is taken out of each piece (cut3.steady); without it the piece is used as it is.
+    Per clip also: "from" (first frame for sequential use), "loop" (first and last frame are the same picture),
+    "float" (add a small drone float), "zoom" ([factor, anchor x, anchor y]: enlarge to crop something out).
 
 Cuts fall on the bar grid: bar = 4 beats = 240 / bpm seconds. The song ("România mea", from 0:40) is added in the app.
 """
@@ -52,7 +54,8 @@ def main():
         p = HERE / c["file"]
         w, h, fps, n = cut3.probe(p)
         clips[k] = {"path": p, "frames": None, "n": n, "next": c.get("from", SKIP), "box": c.get("box"), "size": (w, h), "fps": fps,
-                    "loop": c.get("loop", False), "float": c.get("float", False), "seed": sum(map(ord, k))}
+                    "loop": c.get("loop", False), "float": c.get("float", False), "seed": sum(map(ord, k)),
+                    "zoom": c.get("zoom")}
     w, h = next(iter(clips.values()))["size"]
     fps = next(iter(clips.values()))["fps"]
     bar = 240.0 / plan["bpm"] * fps
@@ -94,6 +97,11 @@ def main():
             entry["wander"] = cut3.report(tp, w, h, c["box"])
             part, z = cut3.steady(part, tp, (centre[0] + t_all[first, 0], centre[1] + t_all[first, 1]), fps)
             entry.update(z)
+        if c["zoom"]:    # enlarge about a fixed point to crop something out: [factor, anchor x, anchor y] (anchors as shares)
+            zs, ax, ay = c["zoom"]
+            Mz = np.float32([[zs, 0, ax * w * (1 - zs)], [0, zs, ay * h * (1 - zs)]])
+            part = [cv2.warpAffine(f, Mz, (w, h), flags=cv2.INTER_LANCZOS4) for f in part]
+            entry["cropped_by_zoom"] = zs
         if c["float"]:   # a shot that came out locked like a tripod: give it the small float of a real drone
             part = drone_float(part, fps, c["seed"], edges[i])
             entry["float_added"] = True

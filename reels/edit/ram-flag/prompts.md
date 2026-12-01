@@ -277,3 +277,18 @@ front low -22%, rear low -49%. Rear with first and last frame pinned to the same
 
 `plan60.json` and `cut60.py`: 35 shots over 36 bars at 140 BPM = 61.7 s, 24 fps, every piece of footage used once.
 The slow wander of the truck is taken out of each piece (at most 15% enlargement); quick bounce stays.
+
+## Second cut (the one delivered)
+
+The first cut passed the technical checks (1,481 frames, all 34 cuts on the grid) and still had three faults that only
+showed on a first-and-last-frame sheet of every shot:
+
+- wheel take 2, frames 47 to 67: the wheel hangs over a dark strip of bare road. Replaced by a half bar of the spare
+  front take (`video6/F.mp4` from frame 77, its steadiest stretch: 1.4% sideways, 0.8% size change).
+- wheel take 2, frames 27 to 47: the truck climbs a snow ridge. Shortened to its first half bar; the other half bar is
+  the opening of the rear hero (`video6/R.mp4` from frame 6).
+- side close-ups, both takes: a red flag corner next to the pole (the flag is blue there), reaching 119 px down from
+  the top. Cropped out by enlarging 7.5% about the bottom left corner.
+
+Speed, measured on the two side takes: about 40 to 45 km/h and about 50 to 60 km/h. Not measured on the shots along
+the road.

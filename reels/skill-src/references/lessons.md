@@ -121,6 +121,14 @@ matching entry before spending time on a failure.
 - **The flag from behind.** A flag streaming straight back is seen edge-on from exactly behind or ahead. Keep every
   camera a little to the same side of the truck (here its left): the flag shows, and the screen direction stays the same.
 - **One wrong letter in eight stills.** A sled close-up came out with "moto4.ro". Read every word at full size.
+- **Look at every shot's first and last frame before sending** (`qa60.py` writes the middle frames; a first-and-last
+  sheet caught more). Found that way in the first 60-second cut: a wheel close-up whose wheel hung over a dark strip
+  of bare road after its first second, and whose second take turned into an unwrapped gray truck after 3.5 s; and both
+  side close-ups, where the model added a flag corner at the top of the pole in red although the flag is blue at the
+  pole. Close-ups drift furthest from the still: use their first one to two seconds, and crop what the model adds at
+  the frame edge (`"zoom"` in the shot list) or leave the piece out.
+- **Kling's clips carry generated sound** (about -20 dB mean). It was left out of the cut (a silent track): unheard
+  sound does not go into a file he posts.
 - **Proportions to measure on a still:** wheelbase a little over four tire diameters (4.1 to 4.3 measured), the rear
   face about as wide as the roof is high, the tail lamp about three plate heights (2.95 on the real truck).
 - **An image or video model redraws the subject.** Told to keep the truck exactly, the best model still changed it by

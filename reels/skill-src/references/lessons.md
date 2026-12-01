@@ -98,6 +98,31 @@ matching entry before spending time on a failure.
 - **The song's tempo.** Two public 30 s previews (Apple, Deezer) of "România mea" gave 93.9 and 139.9 BPM: the same
   pulse counted in threes and in twos. An autocorrelation of the onsets settled it at 0.43 s a beat, 140 BPM.
 
+- **He watches the Higgsfield feed live.** Every generation appears in his account as it finishes, and he comments
+  on pictures I have not sent yet, including ones I would have thrown away. Check each result at once, say which ones
+  are superseded, and do not flood the feed with candidates.
+- **Stills for video must be sharp.** A still with motion blur painted into the trees makes the video smear them into
+  streaks ("the movement and the trees don't look realistic"). Ask for a fast shutter: everything frozen and sharp.
+- **Which video model.** Seedance 2.5 in `omni_reference` mode treats the start picture as a loose reference: frame 0
+  was a different framing and the truck slid into place over 1.5 s. Kling 4.0 in `image-to-video` mode starts exactly
+  on the still, and costs 18.75 credits for 5 s at 1080p against 80 for Seedance (prices of 1 December 2026).
+- **Give every shot the same directions block** (his request): speed, road and suspension, direction, camera, flag,
+  look. Only the first paragraph (where the camera is, which way the scenery moves) differs per shot. `prompts.md`.
+- **Measure the speed.** On a side shot, phase-correlate a strip of background between frames and compare the pixels
+  per frame with the truck's length in pixels. Asked for 45 km/h, Kling rendered about 25 to 30. "50 km/h, clearly
+  fast, two of its own lengths every second, each tree crosses the frame in one and a half seconds" gave about 40 to 45.
+- **Shots along the road let the truck drive off.** From the front, the rear or high behind, the truck ended 10 to 50%
+  smaller after 5 s; telling the model to hold its distance made it worse. Side-on shots hold (size within 2 to 4%).
+  What works: use the stretch of the clip where the size holds (`cut3.py` prints it), and take the slow trend out in
+  the cut (at most 15% enlargement). Pinning the first and last frame to the same picture holds the truck within 0.3%
+  and gives a clip that loops, but it also freezes the bounce and the camera float he asked for.
+- **A front shot re-centres itself.** The model slides an off-centre truck to the middle within the first second and
+  a half; use the clip from there on.
+- **The flag from behind.** A flag streaming straight back is seen edge-on from exactly behind or ahead. Keep every
+  camera a little to the same side of the truck (here its left): the flag shows, and the screen direction stays the same.
+- **One wrong letter in eight stills.** A sled close-up came out with "moto4.ro". Read every word at full size.
+- **Proportions to measure on a still:** wheelbase a little over four tire diameters (4.1 to 4.3 measured), the rear
+  face about as wide as the roof is high, the tail lamp about three plate heights (2.95 on the real truck).
 - **An image or video model redraws the subject.** Told to keep the truck exactly, the best model still changed it by
   17 to 21 levels on average and redrew small lettering (a sled's "850" became something else). What worked: put the
   cut-out subject on a plain gray 9:16 canvas, let the model paint the scene around it, then lay the photo's own pixels

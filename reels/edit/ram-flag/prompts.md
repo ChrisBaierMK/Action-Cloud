@@ -205,3 +205,75 @@ beat, 140 BPM. Each angle is two bars (3.43 s): front, side, rear = 10.29 s at 2
 the app from 0:40.
 
 Measured on the side draft: body against wheels 3.8 px at 480p (about 6 to 7 cm on the truck), nose against tail 3 px.
+
+# Third approach, same day: sunny, sharp stills, Kling 4.0, one set of directions, 60 seconds
+
+Chris, in order: the rear view is distorted and not running straight; the flag must rise from the hitch in the middle;
+plates, sleds and proportions must match his pictures; the truck must roll, not drift; the flag must stream the same
+way in every shot; all shots on a sunny day; the side view wider with the flag behind the truck; trees and movement
+must look real; then "ok, lets go", "we need to create a 60 second video", and "we need a speed of 50 kmh on all
+videos, the truck should have a natural suspension movement on a ruged road, it is driving to slow, give the same
+directions for each shot, the camera movements are to steady ... we need a bit of movement to make it look real".
+
+## Stills (GPT Image 2.6, quality max, 2k, 9:16, 7 credits each)
+
+References for every still: the four truck crops, the flag design, and from the fourth still on the three approved
+hero stills ("frames from this same drive"). Blocks: opening line, references, truck (with its true proportions:
+5.9 m long, 2.08 m wide, 2.0 m high, wheelbase a little over four tire diameters, plates spelled out), camera, light
+(clear sunny winter day, low sun from the truck's front left, no snowfall), flag (one pole on the hitch on the centre
+line, flag streaming straight back along the truck's axis), sharpness (very fast shutter, nothing blurred).
+
+| Key | Camera | Kept |
+|---|---|---|
+| F | front, 8 degrees left of the axis, 18 m, 70 mm | `results5/F.png`, widened 5% |
+| S | flat side elevation from 40 m, 85 mm, truck 36% of the width, whole flag in frame | `results5/S.png` |
+| R | rear, 12 degrees left of the axis, 18 m, 70 mm | `results5/R.png` |
+| H | high and far to the left, valley and mountains, truck a fifth of the width | `results6/H_wide.png` |
+| A | high behind (8 m up, 25 m back), looking down 20 degrees | `results6/A_high.png` |
+| B | front left wheel, hub height, 3 m, 50 mm | `results6/B_wheel.png` |
+| D | very low behind the bumper, 5 m, 35 mm | `results6/D_rearlow.png` |
+| E | side elevation of the rear half, 9 m, 85 mm | `results6/E_sideclose.png` |
+| Fl | very low ahead, 7 m, 50 mm | `results6/F_frontlow.png` |
+| C | the flag alone against the sky, from its left | `results6/C_flag.png` |
+
+Dropped: a sled close-up from the rear quarter, which came out lettered "moto4.ro".
+
+## Video (Kling 4.0, image-to-video, 1080p, 5 s, 18.75 credits each)
+
+First paragraph per shot: where the camera is and which way the scenery moves (for a side shot: "The spruce forest
+behind it rushes past from left to right - each tree crosses the whole frame in about one and a half seconds"; along
+the road: "about two trees pass on each side every second"). Then the same blocks in every shot:
+
+> Speed: 50 km/h, clearly fast: the truck covers two of its own lengths every second and the surroundings rush past
+> quickly, with light natural motion blur only on what is closest to the camera. Real-time speed, never slow motion.
+>
+> Road and suspension: a rough, rutted forest track under packed snow, with bumps, dips and frozen ruts. The truck's
+> suspension works visibly all the time: each wheel jumps up and down in its arch over the bumps, the body bounces,
+> pitches and rolls a few centimetres and settles, the snowmobiles on the deck shake with it and the flagpole whips
+> after each bump. The wheels spin fast in the forward direction; the tires throw powder snow and ice chips backwards
+> and a snow cloud trails behind the truck.
+>
+> Direction: the truck rolls straight ahead along the road, in the direction it faces, following the tire tracks. No
+> sliding sideways, no drifting, no fishtailing, no steering.
+>
+> Camera: real drone chase footage, not a locked or perfectly stabilised shot. The drone holds its distance and
+> position to the truck, so the truck stays the same size and in the same part of the frame from the first frame to
+> the last, while the camera floats naturally: small bobs up and down, slight sway and tilt, little shakes as the
+> truck hits bumps. No cuts, no zoom, no orbit, never falling behind, never closing in.
+>
+> Flag: the giant Romanian flag whips and snaps hard in the 50 km/h airflow, streaming straight back behind the
+> truck, opposite to its direction of travel; fast waves run along the cloth from the pole to the free end.
+>
+> Look: the truck keeps exactly the look of the first frame: same proportions, dark gray paint, the same wrap,
+> lettering and number plate, the two snowmobiles straight on the deck. Nothing morphs, stretches or flickers; all
+> text stays stable. Photorealistic, natural colors, a clear sunny winter day.
+
+Measured (`cut3.py check`, 121 frames each): side hero: speed about 40 to 45 km/h (25 to 30 on the first render),
+truck size within 2%. Rear hero: the truck ends 23% smaller (50% on the render that told the drone to hold its
+distance); stable from second 3 on. Front hero: slides to the middle in the first 1.5 s, then holds. High rear -12%,
+front low -22%, rear low -49%. Rear with first and last frame pinned to the same still: within 0.3%, loops, no bounce.
+
+## Cut
+
+`plan60.json` and `cut60.py`: 35 shots over 36 bars at 140 BPM = 61.7 s, 24 fps, every piece of footage used once.
+The slow wander of the truck is taken out of each piece (at most 15% enlargement); quick bounce stays.

@@ -127,6 +127,10 @@ no text over a face (render audit); a contact sheet at 2 frames per second read 
 
 | 1 December 2026 | "in the last shot the movement and the trees dont look realistic" | Start pictures are sharp everywhere (a fast shutter, no motion blur painted in): a blurred start picture makes the video smear the trees into streaks. Speed is moderate (about 45 km/h), trees pass with parallax and stay trees. |
 
+| 1 December 2026 | "we need a speed of 50 kmh on all videos, the truck should have a natural suspension movement on a ruged road, it is driving to slow, give the same directions for each shot, the camera movements are to steady, it is not natural, we need a bit of movement to make it look real" | One directions block, word for word the same in every shot of a piece: 50 km/h (measured afterwards, not assumed), a rough rutted road with the suspension working, the truck rolling straight, a drone camera that floats a little, the flag snapping in the airflow. Only the camera position differs. A shot that comes out locked like a tripod is not used as it is. |
+
+| 1 December 2026 | "we need to create a 60 second video" | A long piece is built from about ten camera setups (three hero angles, wide, high, wheel, flag, close views), 35 shots on the song's bar grid, no piece of footage shown twice except the flag at the open and the close. 36 bars at 140 BPM is 61.7 s. |
+
 | 1 December 2026 | "use this song from 0:40 sec" (a YouTube link: "România Mea") | As on 27 November: the song is a commercial recording and goes on in the app at posting, from 0:40. YouTube cannot be downloaded from a cloud server. |
 
 ## 8. Trend montage without speech (first made 27 November 2026, "This or GTA 6?")
